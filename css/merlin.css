@@ -1,0 +1,29 @@
+.merlin-grids1, .merlin-grids2 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    justify-items: center;
+    gap: 20px;
+    padding: 20px;
+    width: 80%;
+    margin: 0 auto;
+}
+
+/* Fix Quote Image Alignment */
+.merlin-grids1 img:nth-child(2),
+.merlin-grids2 img:nth-child(2) {
+    justify-self: center;
+    align-self: center;
+    max-width: 60%;
+}
+
+/* Animation Effect */
+.merlin-grids1 img, 
+.merlin-grids2 img {
+    transition: transform 0.3s ease-in-out, opacity 0.5s;
+}
+
+.merlin-grids1 img:hover, 
+.merlin-grids2 img:hover {
+    transform: scale(1.05);
+}

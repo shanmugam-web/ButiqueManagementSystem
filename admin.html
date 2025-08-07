@@ -1,0 +1,18 @@
+<!-- filepath: c:\xampp\htdocs\Auth2\Auth\Auth\admin.php -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Home</title>
+    <link rel="stylesheet" href="styles.css"> <!-- Optional CSS -->
+</head>
+<body>
+    <div class="admin-profile">
+        <h1>Welcome, <?php echo htmlspecialchars($admin['name']); ?>!</h1>
+        <p>Email: <?php echo htmlspecialchars($admin['email']); ?></p>
+        <p>Role: <?php echo htmlspecialchars($admin['role']); ?></p>
+        <a href="logout.php" class="logout-button">Logout</a>
+    </div>
+</body>
+</html>

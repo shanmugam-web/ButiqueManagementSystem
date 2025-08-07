@@ -1,0 +1,111 @@
+/* Contact Page Styles */
+body {
+    background-color: #ffe6f2;
+    font-family: 'Lora', serif;
+    color: #333;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* Contact Info */
+.contact-info {
+    text-align: center;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.slogan {
+    font-family: 'Beth Ellen', cursive;
+    color: #ff66b2;
+    font-size: 36px;
+    animation: fadeIn 2s ease-in-out;
+}
+
+.author {
+    font-family: 'Nova Cut', cursive;
+    color: #ff66b2;
+    font-size: 18px;
+}
+
+/* Contact Container - Center Everything */
+.contact-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin-top: 30px;
+    padding: 20px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Contact Form */
+.contact-form {
+    flex: 1;
+    max-width: 500px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.contact-form input, .contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #ff99cc;
+    border-radius: 5px;
+    font-size: 16px;
+    font-family: 'Lora', serif;
+}
+
+.contact-form textarea {
+    resize: none;
+}
+
+.contact-form button {
+    background-color: #ff66b2;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.contact-form button:hover {
+    background-color: #ff3385;
+}
+
+/* Map */
+.map-container {
+    flex: 1;
+    max-width: 500px;
+    height: 350px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Fade-in Animation */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .contact-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .contact-form, .map-container {
+        max-width: 100%;
+    }
+}

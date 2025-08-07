@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details</title>
+    
+    <link href="https://fonts.googleapis.com/css?family=Lora:400,700|Montserrat:300" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Chivo:300,700|Playfair+Display:700i" rel="stylesheet">
+    <link rel="stylesheet" href="css/style_index.css">
+    <link rel="stylesheet" href="css/categories.css">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="css/nav.css">
+    <link rel="stylesheet" href="css/productdetails.css">
+</head>
+<body>
+    <nav> 
+        <div class="logo">
+            <h3><a href="merlin.html" class="logo-name">Rhythm Collections </a></h3>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <div class="burger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="image-gallery">
+            <!-- Thumbnails will be added dynamically via JavaScript -->
+        </div>
+        
+        <div class="product-main-image">
+            <img id="mainImage" src="" alt="Product Image">
+        </div>
+        
+        <div class="product-info">
+            <h2 id="productName"></h2>
+            <p id="productDescription">This is a premium quality product with high durability and comfort.</p>
+            <p class="price" id="productPrice"></p>
+            <div class="btn-container">
+                <button class="btn add-to-cart">Add to Cart</button>
+                <button class="btn back-btn" onclick="goBack()">Back to Products</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get URL parameters
+        const params = new URLSearchParams(window.location.search);
+        const productName = params.get("name");
+        const productPrice = params.get("price");
+        const productImage = params.get("image"); // FIXED from "images" to "image"
+
+        // Set product details
+        document.getElementById("productName").innerText = productName || "Product Name Not Available";
+        document.getElementById("productPrice").innerText = productPrice ? "Price: Rs. " + productPrice : "Price Not Available";
+
+        // Default image if no valid image provided
+        const defaultImage = "images/default-product.png"; // Add a default product image
+
+        // Validate image path and update main image
+        const mainImage = document.getElementById("mainImage");
+        if (productImage && productImage.trim() !== "") {
+            mainImage.src = productImage;
+        } else {
+            mainImage.src = defaultImage; // Use default image if no valid image provided
+        }
+
+        // Dynamically create thumbnails (if multiple images exist)
+        const gallery = document.querySelector(".image-gallery");
+        gallery.innerHTML = ""; // Clear existing thumbnails
+
+        if (productImage && productImage.trim() !== "") {
+            let img = document.createElement("img");
+            img.src = productImage;
+            img.classList.add("thumbnail");
+            img.onclick = function () {
+                changeImage(productImage);
+            };
+            gallery.appendChild(img);
+        } else {
+            gallery.innerHTML = "<p>No Additional Images</p>";
+        }
+
+        function changeImage(src) {
+            mainImage.src = src;
+        }
+
+        function goBack() {
+            window.location.href = "products.html";
+        }
+
+        // Add to Cart Function
+        document.querySelector(".add-to-cart").addEventListener("click", function () {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            let product = {
+                name: productName,
+                price: productPrice,
+                image: productImage
+            };
+
+            cart.push(product);
+            localStorage.setItem("cart", JSON.stringify(cart));
+            alert("Product added to cart!");
+        });
+
+    </script>
+</body>
+</html>

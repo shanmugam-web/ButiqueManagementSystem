@@ -1,0 +1,87 @@
+<?php
+session_start();
+$errors = isset($_SESSION['errors']) ? $_SESSION['errors'] : [];
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+    <div class="container" id="signup">
+        <h1 class="form-title">Register</h1>
+        
+        <?php if (isset($errors['user_exist'])): ?>
+            <div class="error-main">
+                <p><?= htmlspecialchars($errors['user_exist']) ?></p>
+            </div>
+        <?php endif; ?>
+
+        <form method="POST" action="user-account.php">
+            <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" name="name" id="name" placeholder="Name" required>
+                <?php if (isset($errors['name'])): ?>
+                    <div class="error">
+                        <p><?= htmlspecialchars($errors['name']) ?></p>
+                    </div>
+                <?php endif; ?>
+            </div>
+
+            <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" name="email" id="email" placeholder="Email" required>
+                <?php if (isset($errors['email'])): ?>
+                    <div class="error">
+                        <p><?= htmlspecialchars($errors['email']) ?></p>
+                    </div>
+                <?php endif; ?>
+            </div>
+
+            <div class="input-group password">
+                <i class="fas fa-lock"></i>
+                <input type="password" name="password" id="password" placeholder="Password" required>
+                <i id="eye" class="fa fa-eye"></i>
+                <?php if (isset($errors['password'])): ?>
+                    <div class="error">
+                        <p><?= htmlspecialchars($errors['password']) ?></p>
+                    </div>
+                <?php endif; ?>
+            </div>
+
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+                <?php if (isset($errors['confirm_password'])): ?>
+                    <div class="error">
+                        <p><?= htmlspecialchars($errors['confirm_password']) ?></p>
+                    </div>
+                <?php endif; ?>
+            </div>
+
+            <input type="submit" class="btn" value="Sign Up" name="signup">
+        </form>
+        <p class="or">----------or--------</p>
+        <div class="icons">
+            <i class="fab fa-google"></i>
+            <i class="fab fa-facebook"></i>
+        </div>
+        <div class="links">
+            <p>Already Have an Account?</p>
+            <a href="index.php">Sign In</a>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
+<?php
+unset($_SESSION['errors']);
+?>

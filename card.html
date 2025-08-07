@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart</title>
+  <link href="https://fonts.googleapis.com/css?family=Lora:400,700|Montserrat:300" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Chivo:300,700|Playfair+Display:700i" rel="stylesheet">
+  <link rel="stylesheet" href="css/style_index.css">
+  <link rel="stylesheet" href="css/categories.css">
+  <link rel="stylesheet" href="css/products.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/card.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
+</head>
+<body>
+  <!-- navbar -->
+  <nav>
+    <div class="logo">
+      <h3><a href="merlin.html" class="logo-name">Rhythm Collections </a></h3>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li class="dropdown">
+        <a href="products.html">Products</a>
+        <ul class="dropdown-menu">
+            <li><a href="women.html">Women</a></li>
+            <li><a href="men.html">Men</a></li>
+        </ul>
+     </li>
+      <li><a href="categories.html">Categories</a></li>
+      <li><a href="card.html">cart</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <div class="burger">
+      <div class="line1"></div>
+      <div class="line2"></div>
+      <div class="line3"></div>
+    </div>
+
+    <a href="logout.php" class="logout-btn">Logout</a>
+    
+  </nav>
+  <!-- navbar -->
+   
+  <!-- Cart Section -->
+  <h1>Your Shopping Cart</h1>
+  <div id="cart-container">
+    <!-- Cart items will be dynamically loaded here -->
+  </div>
+  <button onclick="clearCart()" style="margin-top: 20px;">Clear Cart</button>
+
+  <script>
+    function loadCart() {
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+        const cartContainer = document.getElementById("cart-container");
+        cartContainer.innerHTML = "";
+
+        if (cart.length === 0) {
+            cartContainer.innerHTML = "<p>Your cart is empty! Add some products.</p>";
+            return;
+        }
+
+        let totalPrice = 0;
+
+        cart.forEach((item, index) => {
+            totalPrice += parseFloat(item.price);
+
+            const productElement = document.createElement("div");
+            productElement.className = "cart-item";
+            productElement.style.display = "flex";
+            productElement.style.alignItems = "center";
+            productElement.style.justifyContent = "space-between";
+            productElement.style.padding = "15px";
+            productElement.style.borderBottom = "1px solid #ddd";
+
+            productElement.innerHTML = `
+                <div style="display: flex; align-items: center;">
+                    <img src="${item.image}" alt="${item.name}" style="width: 80px; height: 80px; margin-right: 10px;">
+                    <div>
+                        <p><strong>${item.name}</strong></p>
+                        <p>Price: ₹${item.price}</p>
+                        <label>Qty:</label>
+                        <select onchange="updateQuantity(${index}, this.value)">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                        </select>
+                    </div>
+                </div>
+                <button onclick="removeItem(${index})" style="background-color: red; color: white; padding: 5px;">Remove</button>
+            `;
+
+            cartContainer.appendChild(productElement);
+        });
+
+        // Display total price and checkout button
+        const checkoutElement = document.createElement("div");
+        checkoutElement.innerHTML = `
+            <h3>Total Amount: ₹${totalPrice}</h3>
+            <button onclick="placeOrder()" style="padding: 10px; background-color: green; color: white; border: none;">Place Order</button>
+        `;
+        cartContainer.appendChild(checkoutElement);
+    }
+
+    function removeItem(index) {
+        let cart = JSON.parse(localStorage.getItem("cart"));
+        cart.splice(index, 1);
+        localStorage.setItem("cart", JSON.stringify(cart));
+        loadCart();
+    }
+
+    function updateQuantity(index, quantity) {
+        let cart = JSON.parse(localStorage.getItem("cart"));
+        cart[index].quantity = quantity;
+        localStorage.setItem("cart", JSON.stringify(cart));
+        loadCart();
+    }
+
+    function placeOrder() {
+        alert("Proceeding to checkout...");
+        window.location.href = "checkout.html";
+    }
+
+    window.onload = loadCart;
+</script>
+
+
+
+  <script src="js/nav.js"></script>
+</body>
+</html>

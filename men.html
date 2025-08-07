@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <title>Products</title>
+    <link href="https://fonts.googleapis.com/css?family=Lora:400,700|Montserrat:300" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Chivo:300,700|Playfair+Display:700i" rel="stylesheet">
+    <link rel="stylesheet" href="css/style_index.css">
+    <link rel="stylesheet" href="css/categories.css">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="css/nav.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
+    <script>
+        function redirectToDetails(name, price, image) {
+            window.location.href = `product-details.html?name=${encodeURIComponent(name)}&price=${price}&image=${encodeURIComponent(image)}`;
+        }
+    </script>
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <h3><a href="merlin.html" class="logo-name">Rhythm Collections </a></h3>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li class="dropdown">
+                <a href="#" id="productLink">Products</a>
+                <ul class="dropdown-menu" id="dropdownMenu">
+                    <li><a href="products.html#for-her">Women</a></li>
+                    <li><a href="products.html#for-him">Men</a></li>
+                </ul>
+            </li>            
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="card.html">Cart</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+
+        <div class="burger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+
+        <a href="logout.php" class="logout-btn">Logout</a>
+
+    </nav>
+    
+    <h2 class="main-head-of-products">Everyone Has A Style Statement<br>
+        <span class="colored-word-bigger-size">FIND YOURS HERE!</span>
+    </h2>
+
+    <br>
+    <div class="bg-images">
+      <a href="products.html"><img src="images/products-img/men/men-background.webp" alt=""></a>
+    </div>
+
+    <div>
+        <h1>Mens <span class="colored-word">Collections</span></h1>
+        <center><hr class="products-hr"></center>
+        <br><br>
+
+        <div class="shirts">
+          <img src="images/products-img/men/shirt1.png" onclick="redirectToDetails('Difference of Opinion Printed Shirt', 449, 'images/products-img/men/shirt1.png')">
+          <img src="images/products-img/men/shirt2.png" onclick="redirectToDetails('Moda Rapido Printed Round Neck T-shirt', 486, 'images/products-img/men/shirt2.png')">
+          <img src="images/products-img/men/shirt3.png" onclick="redirectToDetails('DILLINGER Colourblocked Round Neck T-shirt', 404, 'images/products-img/men/shirt3.png')">
+          <img src="images/products-img/men/shirt4.png" onclick="redirectToDetails('Roadster T-shirt with Shoulder Patch', 519, 'images/products-img/men/shirt4.png')">
+      </div>
+      
+      <div class="jeans">
+          <img src="images/products-img/men/jeans1.png" onclick="redirectToDetails('HIGHLANDER Men Slim Fit Jeans', 874, 'images/products-img/men/jeans1.png')">
+          <img src="images/products-img/men/jeans2.png" onclick="redirectToDetails('Roadster Men Super Skinny Fit Jeans', 1199, 'images/products-img/men/jeans2.png')">
+          <img src="images/products-img/men/jeans3.png" onclick="redirectToDetails('Calvin Klein Jeans Men Slim Straight Jeans', 9599, 'images/products-img/men/jeans3.png')">
+          <img src="images/products-img/men/jeans4.png" onclick="redirectToDetails('LOCOMOTIVE Men Slim Fit Jeans', 999, 'images/products-img/men/jeans4.png')">
+      </div>
+      
+      <div class="joggers">
+          <img src="images/products-img/men/joggers1.png" onclick="redirectToDetails('HRX Men Solid Joggers', 934, 'images/products-img/men/joggers1.png')">
+          <img src="images/products-img/men/joggers1.png" onclick="redirectToDetails('HRX Men Solid Joggers', 934, 'images/products-img/men/joggers1.png')">
+          <img src="images/products-img/men/joggers1.png" onclick="redirectToDetails('HRX Men Solid Joggers', 934, 'images/products-img/men/joggers1.png')">
+          <img src="images/products-img/men/joggers1.png" onclick="redirectToDetails('HRX Men Solid Joggers', 934, 'images/products-img/men/joggers1.png')">
+      </div>
+      
+      <div class="shoes">
+          <img src="images/products-img/men/shoe1.png" onclick="redirectToDetails('PUMA Men Clasp IDP Sneakers', 1304, 'images/products-img/men/shoe1.png')">
+          <img src="images/products-img/men/shoe2.png" onclick="redirectToDetails('Levis Men Sneakers', 1169, 'images/products-img/men/shoe2.png')">
+          <img src="images/products-img/men/shoe3.png" onclick="redirectToDetails('Mactree Men Sneakers', 679, 'images/products-img/men/shoe3.png')">
+          <img src="images/products-img/men/shoe4.png" onclick="redirectToDetails('HRX Men Pro Sneakers', 1699, 'images/products-img/men/shoe4.png')">
+      </div>   
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Rhythm Collections. All Rights Reserved.</p>
+    </footer>
+
+</body>
